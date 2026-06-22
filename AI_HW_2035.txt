@@ -1,0 +1,534 @@
+# AI+HW 2035: Shaping the Next Decade
+arXiv:2603.05225v1 [cs.AI] 5 Mar 2026
+Authors: Deming Chen1, Jason Cong2, Azalia Mirhoseini3, Christos Kozyrakis4, Subhasish Mitra3, Jinjun Xiong5, Cliff Young6, Anima Anandkumar7, Michael Littman8, Aron Kirschen9, Sophia Shao10, Serge Leef11, Naresh Shanbhag1, Dejan Milojicic12, Michael Schulte13, Gert Cauwenberghs14, Jerry M. Chow15, Tri Dao16,17, Kailash Gopalakrishnan18, Richard Ho19, Hoshik Kim20, Kunle Olukotun3,21, David Z. Pan22, Mark Ren23, Dan Roth24,25, Aarti Singh26, Yizhou Sun2, Yusu Wang14, Yann LeCun27, and Ruchir Puri15
+Affiliations:
+1University of Illinois Urbana-Champaign, 2University of California, Los Angeles, 3Stanford University, 4NVIDIA, 5State University of New York at Buffalo, 6Google, 7California Institute of Technology, 8Brown University, 9SEMRON, 10University of California, Berkeley, 11Synopsys, 12Hewlett Packard Labs, 13Advanced Micro Devices (AMD), 14University of California, San Diego, 15IBM Research, 16Princeton University, 17Together AI, 18EnCharge AI, 19OpenAI, 20SK Hynix, 21SambaNova Systems, 22The University of Texas at Austin, 23Agentrys, 24Oracle AI, 25University of Pennsylvania, 26Carnegie Mellon University, 27New York University
+Corresponding Authors: Deming Chen, dchen@illinois.edu; Ruchir Puri, ruchir@us.ibm.com.
+
+## Abstract
+Artificial intelligence (AI) and hardware (HW) are advancing at unprecedented rates, yet their trajectories have become inseparably intertwined. The exponential growth of large AI models and data-intensive applications demands ever more powerful and efficient hardware acceleration, while breakthroughs in specialized computing platforms, ranging from GPUs, FPGAs, and TPUs to emerging NPUs, analog AI chips, photonic systems, and neuromorphic processors, are redefining the limits of intelligent systems. This virtuous cycle is transforming the landscape of computing, but it also exposes a critical gap: despite rapid co-evolution, the global research community lacks a cohesive, long-term vision to strategically coordinate the development of AI and HW. Today’s algorithms are designed around yesterday’s systems, and tomorrow’s chips are optimized for today’s workloads. This fragmentation constrains progress toward holistic, sustainable, and adaptive AI systems capable of learning, reasoning, and operating efficiently across cloud, edge, and physical environments. At the same time, AI’s energy footprint has reached environmentally and economically unsustainable levels. Training a single frontier model can consume energy comparable to hundreds of households, and AI datacenters increasingly rival nations in power demand. The future of AI depends not only on scaling intelligence, but on scaling efficiency, achieving exponential gains in intelligence per joule, defined as meaningful capability, insight, or task performance per unit of energy, rather than unbounded compute consumption. Addressing this grand challenge requires rethinking the entire computing stack. This vision paper lays out a 10-year roadmap for AI+HW co-design and co-development, spanning algorithms, architectures, systems, and sustainability. We articulate key insights that redefine scaling around energy efficiency, system-level integration, and cross-layer optimization. We identify key challenges and opportunities, including the training–inference divide, infrastructure constraints, heterogeneous integration, and equitable access to advanced hardware. We examine important future trends, from memory-centric and 3D-integrated architectures to self-improving systems, decentralized AI agents, and emerging computing paradigms. We candidly assess potential obstacles and pitfalls, including siloed research, resource inequality, and over-reliance on hardware-only gains and propose integrated solutions grounded in algorithmic innovation, hardware advances, and software abstraction.
+
+Looking ahead, we define what success means in 10 years: achieving a 1000× improvement in efficiency for AI training and inference; enabling energy-aware, self-optimizing systems that seamlessly span cloud, edge, and physical AI; democratizing access to advanced AI infrastructure; and embedding human-centric principles into the design of intelligent systems. Finally, we outline concrete action items for academia, industry, government, and the broader community, calling for coordinated national initiatives, shared infrastructure, workforce development, crossagency collaboration, and sustained public–private partnerships to ensure that AI+HW co-design becomes a unifying, long-term mission.
+
+## Executive Summary
+(1) Reinventing Computing and AI Foundations for 1000× Efficiency
+Achieving a 1000× improvement in AI training and inference efficiency requires deep co-innovation between AI models and hardware architectures. The rapid growth of large models has made data movement the dominant bottleneck, outpacing advances in compute, memory, and interconnect technologies. Addressing this challenge calls for a shift toward computation immersed in memory, enabled by dense 3D integration of compute and memory to provide ultra-high bandwidth at low energy cost. Meanwhile, developing low-complexity yet high-quality AI models, including hybrid, Shannon-inspired, neuro-inspired, approximate, and probabilistic models, is critical to reducing computational and memory demands without sacrificing accuracy. Hardware-aware models must further adapt to system constraints through techniques such as redundancy reduction, low-rank and low-precision training, and efficient test-time scaling. Combined with cross-layer optimization and transparent, hardware-agnostic benchmarking frameworks, this tight co-evolution of models, compilers, runtimes, libraries, architectures, and devices can deliver future AI systems that maximize intelligence per joule and usher in a new era of sustainable AI computing.
+
+(2) Revolutionizing Design Productivity and Adaptability
+The pace of AI innovation now far outstrips the speed of hardware and system design. Bridging this gap calls for AI-in-the-loop design workflows that embed learning and reasoning into every stage of development. Open datasets and standardized benchmarks are critical for transparency, reproducibility, and progress in electronic design automation (EDA). Fine-grained task–agent alignment, leveraging specialized large and small language models, will automate and accelerate design subtasks while aiming for intelligence efficiency. Combined with context engineering techniques, these advances will enable AI-native design methodologies that unify technology, architecture, and algorithms into a cohesive, adaptive co-design ecosystem.
+
+(3) Building Reliable and Trustworthy AI Systems
+As AI becomes ubiquitous, reliability and trustworthiness must be understood through fundamental trade-offs among accuracy, robustness, and efficiency, including complexity, energy, and latency. Robustness must span both models and hardware, motivating design methods that explicitly manage these trade-offs and provide guarantees on system behavior. AI hardware paradigms should be evaluated by their position on multi-dimensional trade-off surfaces, with strong methods approaching Pareto-optimality across key metrics. Achieving this requires formal verification, physics-informed constraints, and runtime monitoring. While general-purpose generative AI has transformed many domains, bridging the gap to hardware design demands specialized language models and context-engineered AI systems that understand the semantics of circuits, architectures, and design automation. Benchmarking must also evolve beyond MLPerf to include robustness, explainability, and sustainability.
+
+(4) Physical AI for Scientific Discovery, Robotics and Autonomous Agents
+The next leap in AI innovation lies in coupling data-driven learning with the laws of physics. Physicsinformed AI, including approaches based on neural operators and differentiable simulators, offers a principled way to model multi-scale phenomena central to science and engineering, from materials discovery to chip design. At the same time, physical and embodied AI systems, such as robotics and autonomous agents operating in the real world, place stringent demands on energy efficiency, real-time responsiveness, and robustness, making tight integration between learning, control, and hardware essential. Despite their promise, progress in these areas is hindered by the lack of unified benchmarks, datasets, and scalable solvers. Emerging latent world models, such as Joint Embedding Predictive Architectures (JEPA), aim to learn structured latent representations of the physical world. These approaches may provide a foundation for integrating symbolic reasoning, physics-informed priors, and more efficient decision-making mechanisms in future AI systems.
+
+(5) Addressing Core Bottlenecks and Unifying AI+HW Evolution
+A major frontier for future AI lies in developing compact, energy-efficient models that rival frontier models in capability while operating effectively on edge and embedded platforms, including those supporting physical AI. Achieving this will require continued innovation beyond today’s dominant implementations, combining attention mechanisms with complementary architectures, algorithmic sparsity, state-space models, and system-level optimizations to improve efficiency, scalability, and generalization. On the hardware side, the next generation of AI computing platforms will be built on heterogeneous, memory-centric architectures that integrate AI accelerators, programmable fabrics, and quantum processors through scalable, low-latency interconnects. Cross-cutting priorities include AI+HW co-design, energy optimization across the full stack, AI-driven chip and system automation, and large-scale fleet efficiency. In addition, as agentic AI systems become increasingly capable, Human-AI Interaction (HAI) must remain a central focus, ensuring that humans and intelligent agents collaborate seamlessly, communicate intent transparently, and execute complex tasks reliably and safely.
+
+(6) AI and HW in Action: Toward Coordinated Global Impact
+While “AI and HW in Action” may appear industry-focused, academia plays a vital and complementary role in shaping sustainable and globally competitive AI ecosystems. Industry advances rapidly within the prevailing paradigm of large language models (LLMs) and datacenter-scale infrastructure; however, this emphasis can constrain exploration of fundamentally new directions where academia excels. A resilient AI ecosystem relies on academic rigor and critical evaluation to ensure that proposed advances translate effectively into real-world applications. Coordinated AI+HW efforts across the full technology stack are essential to address systemic challenges, including scaling pilot systems to sustained deployment amid regulatory and data sovereignty constraints, managing the escalating cost and energy demands of frontier models, and bridging the gap between open-ended academic inquiry and narrowly scoped industrial objectives. Through aligned policies, shared resources, and sustained collaboration, AI and HW innovation can advance in a sustainable, equitable, and globally impactful manner.
+
+(7) Forging Sustainable Academia–Industry-Government Partnerships
+Achieving the ambitious goals of this vision requires deep collaboration among academia, industry, and government. Expanding government initiatives such as the National Artificial Intelligence Research Resource (NAIRR) will democratize access to compute, data, and models. A persistent challenge remains in bridging academia’s long-term exploratory research with industry’s shortterm, product-driven development. Addressing this divide requires shared infrastructure, opensource collaboration, and policy frameworks that align academic creativity with industrial scale and focus, ensuring that innovation remains both foundational and impactful.
+
+# 1 Background and Motivation
+Artificial intelligence has entered an era of unprecedented capability, but also one of profound imbalance. The exponential scaling of AI models, fueled by larger datasets, deeper networks, and vast compute resources, has delivered extraordinary breakthroughs across science, engineering, and daily life. Yet this trajectory is becoming increasingly unsustainable. Each new generation of frontier models demands orders of magnitude more energy and memory bandwidth, with single training runs consuming millions of kilowatt-hours and producing significant carbon emissions. The very systems enabling AI’s ascent are now constrained by the physical, architectural, and economic limits of existing hardware paradigms.
+
+Today’s computing infrastructure remains fundamentally compute-centric, where computation and data storage are disjoint. The resulting “memory wall” creates a severe performance bottleneck, as energy spent on moving data now exceeds that spent on computing it. While GPUs, TPUs [31], NPUs, and neuromorphic processors have propelled AI forward, their architectures remain optimized for particular workloads rather than adaptable, evolving computation. Without a unifying AI+HW co-design philosophy, innovation becomes fragmented: AI algorithms assume static backends, and hardware is built for models that quickly become obsolete. This mismatch stifles progress, leading to inefficiencies that compound across the entire system stack.
+
+Meanwhile, software frameworks and algorithmic advances are evolving at a pace that outstrips hardware development cycles by years. This misalignment leaves researchers struggling to adapt rapidly evolving AI paradigms to fixed hardware platforms, while chip designers must anticipate workloads that have yet to emerge. Although the research community has begun to explore AI+HW co-design, as exemplified by [18, 24, 38, 69], such efforts remain far from mainstream within both the AI and hardware communities. The lack of systematic co-design has led to persistent silos, in which data movement, energy optimization, and programmability are treated as separate concerns rather than integrated elements of a coherent system.
+
+The path forward requires rethinking “scaling” itself. Rather than pursuing brute-force computation, the field must embrace energy-aware, self-optimizing, and architecturally adaptive systems. Emerging directions such as memory-centric architectures, dense 3D integration, and compute-in-memory technologies promise to reduce the energy and latency penalties of data movement, as advocated in Illusion [49], N3XT [59], and Megatrends [28]. Similarly, AI-in-the-loop hardware design, generative EDA tools, and cross-layer optimization frameworks will enable systems that learn, adapt, and co-evolve with the algorithms they support.
+
+In this new paradigm, success is measured not by FLOPs or model size, but by intelligence per joule, trustworthiness, and adaptability across scales. Achieving this vision requires a coordinated, multi-layered roadmap that unites application demands, algorithmic innovation, and enabling hardware technologies into a single, evolving ecosystem. Only through such radical integration can we sustain AI’s growth while ensuring its efficiency, accessibility, and global benefit.
+
+Over the past several years, a vibrant research ecosystem has emerged to support the rapidly growing intersection of AI and HW. New conferences and communities dedicated to AI+HW research, such as MLCAD (Machine Learning for CAD), MLSys (Machine Learning and Systems), and ICLAD (International Conference on LLM-Aided Design), have gained significant traction, bringing together researchers from machine learning, computer architecture, EDA, and systems communities. In addition, many established venues, including flagship conferences such as DAC, MICRO, ISCA, ASPLOS, and ISSCC, increasingly feature dedicated tracks, workshops, and tutorials on AI-driven hardware design and hardware-aware AI algorithms. These developments reflect a rapidly expanding interdisciplinary community and highlight the growing recognition that future breakthroughs will require tight integration between AI algorithms, hardware architectures, and system software. Strengthening and coordinating this research ecosystem will be essential for accelerating innovation and enabling the long-term vision of AI+HW co-evolution.
+
+# 2 The Case for Radical Change
+Scaling AI must no longer be defined by more compute, but by better compute. Future AI systems must be energy-aware, self-optimizing, and architecturally adaptive. The shift from compute-centric to memory-centric and data-centric architectures will be essential to overcome the longstanding memory and performance walls that limit today’s systems. To achieve this transformation, innovation must occur across all layers of the computing stack, from materials and devices to algorithms and applications. Equally important, these layers must evolve together through AI+HW co-design and co-evolution, ensuring that efficiency, scalability, and design productivity advance in concert.
+
+## 2.1 A Multi-Layered Vision for AI+HW Co-Evolution
+AI’s future depends on a deep, structural rethinking of the relationship between hardware and intelligence. The next decade of progress will not come from isolated breakthroughs but from synergistic innovation across three abstraction layers:
+1. Hardware Technologies (Hardware Layer)
+2. Algorithms and Paradigms (Algorithm Layer)
+3. Applications and Societal Impact (Application Layer)
+
+Hardware Technologies, Algorithms and Paradigms, and Applications and Societal Impact together form a tightly coupled, dynamic feedback loop. At the top, advances in hardware technologies define the performance, energy, and scalability boundaries of AI systems and shape what algorithmic techniques are feasible. Building on these capabilities, the middle layer of algorithms and paradigms translates hardware constraints and opportunities into efficient learning, reasoning, and optimization methods. At the bottom, applications and societal needs drive new requirements on both algorithms and hardware, closing the loop by motivating further innovation across the stack. This strong interdependence calls for continuous cross-layer co-design, in which AI helps design hardware, hardware accelerates AI training and reasoning, and both co-evolve in response to societal priorities such as productivity, sustainability, security [36, 37], and reliability [48, 51].
+
+Figure 1 Caption: A Multi-Layered Vision for AI+HW Co-Design and Co-Evolution
+Figure 1 Layer Content:
+Top Layer (Hardware Technologies): 3D Integration, Compute-in-Memory, Connectivity-Compute Co-design, Photonic/Optoelectronic-Based Computing, Analog AI Accelerators, Topologies and Routing Optimized for AI, Quantum-Classical Integration, and others.
+Middle Layer (Algorithms & Paradigms): Physics-informed AI, Efficient Training/Inference, Memory-Efficient Architectures, Sparse and Low-Rank Models, Self-Improving Models, Hardware-Aware Compilers, Unified Programming Frameworks, and others.
+Bottom Layer (Applications & Societal Impact): Productivity, Sustainability, Science, Security, Health, Economy, Workforce, Education, and others.
+Vertical Axis Label: Cross-Layer Synergies
+
+## 2.2 Key Features of Each Abstraction Layer
+In this subsection, we elaborate on the defining characteristics and design principles of each abstraction layer illustrated in Figure 1. Collectively, these layers capture both the hierarchical structure and the bidirectional interactions that underpin the proposed AI + HW co-design framework.
+
+### Hardware Layer: Hardware Technologies
+At the foundation, the coming decade demands radical innovation in hardware design, while working with more efficient AI models, to achieve thousand-fold improvements in AI training and inference efficiency. Key directions include memorycentric architectures that minimize the energy and latency cost of data movement; dense 3D monolithic integration that vertically stacks compute, memory, and interconnect layers; 3D die stacking; and compute-in-memory and analog AI accelerators that perform computation directly where data resides [64]. Equally important is connectivity and compute co-design, encompassing photonic and optoelectronic interconnects and computing fabrics that deliver ultra-high bandwidth, low latency, and energy-efficient communication at scale. AI-optimized system topologies and routing strategies are needed to match emerging model structures and dataflows, enabling efficient coordination across heterogeneous components such as CPUs, GPUs, FPGAs, ASICs, and domainspecific accelerators [53]. In parallel, quantum–classical integration opens new opportunities for hybrid systems that combine classical AI pipelines with quantum processors to address optimization, simulation, and learning tasks beyond classical reach. Together, these advances will redefine the limits of throughput, cost, and power efficiency. Realizing this vision requires AI-driven electronic design automation to become a core part of the hardware workflow, leveraging large and small language models to automate design space exploration, code generation, verification, synthesis, and system-level co-optimization across devices, architectures, and interconnects. Section 3 provides a comprehensive discussion of this layer, including its key concepts, challenges, emerging trends, potential pitfalls, and success milestones over the next decade.
+
+### Algorithm Layer: Algorithms and Paradigms
+At this layer, working with the hardware layer, AI must become hardware-aware while hardware becomes AI-adaptive. Today’s decoupling between model innovation and hardware development creates a persistent mismatch: AI evolves on the scale of months, while hardware evolves over years. Closing this gap requires embedding AI directly into the system design loop. AI-in-the-loop design automation will transform how architectures, compilers, and systems are conceived, allowing learning-based methods to optimize memory hierarchies, interconnects, and microarchitectures in near real time. In parallel, hardware-aware training paradigms will improve efficiency through low-precision computation, sparsity, modularity, and memory-efficient execution. Emerging directions such as differentiable simulators, neural architecture search for accelerators, and reinforcement learning based hardware tuning point toward self-evolving computing stacks that continuously improve through feedback. Beyond optimization, new learning paradigms, including physics-informed learning and latent world models such as JEPA [2, 3], promise AI systems that reason about physical processes rather than merely fitting data, bridging symbolic reasoning with continuous learning. Section 4 examines this layer in full detail.
+
+### Application Layer: Applications and Societal Impact
+At this layer, AI systems must ultimately serve human and planetary needs while remaining computationally sustainable. As AI permeates productivity tools, health care, materials discovery, education, transportation, economic systems, and national security, computational demand and energy consumption increasingly risk outpacing available infrastructure. By the end of this decade, training a single frontier model could consume energy comparable to that used by entire nations, raising profound environmental, economic, and ethical concerns. Innovations in the hardware and algorithm layers are essential for this layer: hardware advances enable large-scale deployment, algorithm innovations (hardware-aware training, domain-specific models, physics-informed learning) deliver practical, efficient solutions. At the same time, real-world application constraints (energy, latency, robustness, interpretability, cost) feed back to hardware and algorithm design, setting concrete development targets. Domain-specific AI embeds physical laws, causal priors to cut compute/data overhead. Most deployments will use hybrid edge-cloud stacks: low-latency edge reasoning, large-scale cloud training. Success metrics shift from raw throughput to intelligence per joule, aligning tech progress with global sustainability goals. Section 5 covers this layer in depth.
+
+## 2.3 Cross-Layer Co-Design: From Silos to Synergy
+Future breakthroughs rely on cross-layer coordination, not isolated layer advances. Algorithms must account for physical hardware constraints; hardware must adapt to learning dynamics; system software acts as the unifying abstraction layer.
+
+End-to-end energy optimization requires unified abstractions linking model structure, chip layout, runtime scheduling, and cooling strategies. Reliability and security cannot be afterthoughts—they must be baked into hardware via formal verification, physics-aware resilience, secure compute primitives.
+
+AI-native design automation compresses hardware development cycles from years to months/weeks. Open datasets, modular simulators, standardized benchmarks (ITBench, IMC-Bench, CVDP Bench) improve reproducibility across the stack.
+
+### Table 1: Fine-Grained Layers with Their Enabling Technologies, Trends, Impacts, and Challenges
+1. Device / Substrate / Materials
+Key Enabling Technologies / Trends:
+• New materials beyond CMOS (gallium nitride, carbon nanotubes, 2D materials, silicon-compatible mixed ionic-electronic devices)
+• Advanced photonic/ optoelectronic in-network computing and integration
+• Cryogenic / superconducting devices (quantum / neuromorphic systems)
+• Non-volatile memory integration beyond MRAM, RRAM, PCM [10]
+Why It Matters / Challenges:
+Manufacturing yield, device variability, reliability, cost, immature ecosystem are core barriers. Non-linearity, noise, drift limit large crossbar memory scaling, hurting accuracy, scalability, long-term stability.
+
+2. Memory & Storage Hierarchies
+Key Enabling Technologies / Trends:
+• High Bandwidth Memory (HBM) and successors
+• Unified CPU/accelerator memory models
+• Emerging memory + flash hybrids (high bandwidth flash)
+• Memory compression, caching, tiering strategies
+• Persistent memory (NVRAM)
+Why It Matters / Challenges:
+Memory wall remains the top bottleneck. Compute must be tightly coupled with highest-bandwidth memory tiers; slower tiers store large model weights. 3D integration is critical to mitigate bandwidth limits.
+
+3. Interconnect & Networking
+Key Enabling Technologies / Trends:
+• High-throughput, low-latency, workload-aware interconnects
+• AI-optimized topologies and routing (all-to-all communication, collective ops)
+• Disaggregated memory coherence for distributed AI clusters
+• Co-design of connectivity and compute
+• Rack-scale modular AI systems
+Why It Matters / Challenges:
+Multi-chip distributed training/inference introduces massive interconnect latency/bandwidth overhead; network topology mismatch with model dataflows reduces hardware utilization.
+
+4. System / Infrastructure
+Key Enabling Technologies / Trends:
+• Disaggregated memory, storage, accelerator hardware pools
+• Power delivery, thermal/cooling optimized for dense stacks
+• Tiny edge/on-device AI platforms
+Why It Matters / Challenges:
+Rack-level power, heat, form factor create hard architectural tradeoffs; silent data corruption can degrade reliability up to 100× without cross-layer mitigation.
+
+5. Compiler / Runtime / Software Stack
+Key Enabling Technologies / Trends:
+• Hardware-aware compilers, auto-tuners, optimized operator kernels
+• Cross-accelerator unified programming frameworks
+• Heterogeneous runtime scheduling (latency/throughput/cost optimization)
+• Standard hardware APIs
+Why It Matters / Challenges:
+Heterogeneous memory-centric hardware suffers severe underutilization without specialized software; balancing portability vs hardware awareness is difficult.
+
+6. Programming Abstractions / APIs / Models
+Key Enabling Technologies / Trends:
+• Model intermediate representations, hierarchical planning abstractions
+• AI domain-specific languages
+• Automated model-to-hardware lowering pipelines
+Why It Matters / Challenges:
+Current programming models poorly fit disaggregated, memory-heavy AI hardware; agentic workloads demand new abstractions to expose data movement cost.
+
+7. Algorithms / Models
+Key Enabling Technologies / Trends:
+• ARC (Accuracy-Robustness-Complexity) tradeoff optimized algorithms
+• Sparse, low-rank, structured neural architectures
+• Quantization, pruning, advanced model compression
+• Federated/incremental/continual on-device learning
+• Memory-efficient self-improving, uncertainty-aware models
+Why It Matters / Challenges:
+Hardware efficiency gains alone cannot offset growing model compute demand. Need hardware-native modular robust models that exploit memory locality and heterogeneous execution.
+
+Table 1 Summary: Siloed research ignores tight cross-layer dependencies between materials, 3D integration, analog/photonic compute, interconnects, systems, software, and algorithms. Cross-layer co-design unlocks massive efficiency gains to resolve data movement, power, programmability bottlenecks for sustainable AI scaling.
+
+# 3 Hardware Technologies for Future AI Systems
+## 3.1 Key Insights
+Hardware sets the physical upper bound of AI performance and must be co-designed alongside algorithms. Six core foundational insights emerge:
+1. System-level constraints (power delivery, cooling, reliability, rack-scale data movement) now outweigh individual chip design limits, requiring full-fleet co-design.
+2. Data movement across memory hierarchies/interconnects consumes far more energy than arithmetic compute operations, driving demand for locality-aware algorithm design.
+3. Interconnect bandwidth/latency/topology is equally critical as raw compute capability; networking cannot be treated as a secondary afterthought.
+4. Dense 3D heterogeneous integration erases traditional logic/memory separation, enabling novel algorithm-native dataflows impossible on planar silicon.
+5. Fixed-function hardware cannot match rapid AI algorithm evolution; architectures must be reconfigurable, programmable, and forward-compatible with unforeseen workloads.
+6. AI-driven EDA creates a closed virtuous cycle: AI automates hardware design, and the resulting hardware accelerates next-generation AI models.
+
+Hardware and algorithm innovation are inseparable; isolated silicon or model research cannot deliver order-of-magnitude efficiency gains.
+
+## 3.2 Key Challenges and Opportunities
+### Core Hardware Challenges
+1. Memory & Data Movement Wall
+Off-chip memory access dominates training/inference energy and latency; standard cache hierarchies poorly fit transformer attention and embedding workloads. Requires algorithmic compression, model partitioning, and near/in-memory compute co-design.
+2. Electrical Connectivity Scaling Limits
+Electrical interconnects hit bandwidth density and energy efficiency ceilings; distributed training suffers protocol overhead and topology-model mismatch. Photonic interconnects are the primary long-term solution.
+3. Thermal & Power Delivery Bottlenecks
+3D stacked hardware amplifies heat dissipation limits; voltage/thermal variability reduces long-term system reliability. Cooling and power distribution must be co-optimized with chip layout.
+4. Hardware Design Complexity Explosion
+Modern design space spans materials, packaging, architectures, interconnects, software. Manual design exploration is infeasible; simulation/validation tools lag real-world system complexity, creating prototype-to-production gaps.
+
+### Transformative Hardware Opportunities
+1. Cross-Layer System-Centric Hardware Design
+New hardware primitives must explicitly expose data movement, memory locality, and energy cost to compilers/models, replacing FLOPs-centric abstractions. Evaluation metrics shift to end-to-end intelligence per joule, real-world utilization, thermal robustness.
+2. Memory-Centric & Compute-in-Memory Architectures
+Analog/mixed-signal in-memory hardware eliminates data transfer overhead, enabling approximate, noise-tolerant computation that pairs naturally with statistical AI models. Scaling large models remains a major open challenge.
+3. 3D Heterogeneous Integration
+Vertical stacking of compute/memory enables ultra-high local bandwidth, allowing algorithms to exploit fine-grained spatial/temporal locality and rewrite core dataflow patterns.
+4. Photonic/Optoelectronic Connectivity
+Distance-independent bandwidth/latency removes electrical interconnect scaling caps, unlocking massive distributed model parallelism, global agent communication, and optical linear algebra compute.
+5. Connectivity-Compute-Topology Co-Design
+Custom network topologies optimized for AI collective communication reduce synchronization overhead and hardware underutilization, complementary to sparse/graph algorithm advances.
+6. AI-Driven EDA Automation
+LLM/RL-based design space exploration automates RTL synthesis, verification, placement, routing, architecture tuning, drastically compressing hardware development timelines.
+7. Thermal Scaffolding for 3D ICs
+Novel thermal dielectric materials and vertical heat spreading structures mitigate stacking thermal limits, improving reliability and sustained peak throughput on dense AI accelerators.
+
+## 3.3 Key Questions and Answers
+Q1: Is hardware or algorithm innovation the primary driver of AI progress?
+Neither alone suffices. Hardware enables new algorithm paradigms, while algorithm requirements define silicon design targets. Sustained exponential gains require continuous bidirectional co-evolution.
+
+Q2: Can hardware specialization and general-purpose flexibility coexist?
+Yes, via hierarchical modular chiplet architectures with standardized programmable interfaces. Modular algorithm design enables reusable specialized accelerator components without brittle single-purpose silicon.
+
+Q3: How much noise, approximation, and hardware heterogeneity can AI tolerate?
+Far more than traditional deterministic computing. Statistical, probabilistic, robust training techniques allow models to exploit low-precision analog/photonic hardware without catastrophic accuracy loss.
+
+Q4: Can hardware design cycles match the monthly pace of AI algorithm iteration?
+Traditional multi-year chip design flows cannot. AI-in-the-loop generative EDA, reusable chiplet IP, and rapid reconfigurable FPGA/programmable fabrics shrink iteration cycles from years to weeks/months.
+
+Q5: What are proper hardware success metrics?
+Peak FLOPs are obsolete primary metrics. Priority system-level metrics: intelligence per joule, end-to-end real-world latency, cross-workload adaptability, heterogeneous interoperability, fleet-scale reliability.
+
+Q6: How do real-world application requirements shape hardware priorities?
+Edge latency, power caps, privacy, safety, sustainability feed directly into silicon constraints, shifting hardware investment away from raw peak throughput toward deployment-focused efficiency.
+
+## 3.4 Important Future Trends
+Analysis of 2020–2025 model size, accuracy, time data extrapolates to 2030 three core macro trends:
+1. Fixed accuracy target: Required model size shrinks over time via algorithm/hardware co-optimization.
+2. Fixed time window: Larger models deliver higher accuracy under brute-force scaling.
+3. Fixed parameter count: Achievable accuracy improves annually through training/architecture advances.
+
+Overall paradigm shift: The field moves past blind model size scaling to multi-objective optimization of efficiency, latency, cost, deployability. By 2035, most real-world inference will run on small, specialized physical AI edge models, with giant frontier LLMs reserved for complex reasoning and knowledge synthesis. Core evaluation metric becomes intelligence per joule across cloud/edge deployments.
+
+Figure 3 Caption: Predicted Three-Dimensional Trends across Model Size, Accuracy, and Time
+Figure 3 Legend:
+Blue Line: Trend at accuracy=0.95: required model size decreases with time
+Green Line: Trend at 2023 June: accuracy increases with model size
+Red Line: Trend at model size=7GB: accuracy rises over years
+Data points include GPT-3, BLOOM-176B, Llama series, Mixtral, Phi, Qwen, Granite, Gopher-280B etc., axes: X=Year(2020–2030), Y=Model Accuracy(0.3–1.0), Z=Model Size (GB,0–600)
+
+### 3.4.1 Near-Term Enabling Tech Trends (2–5 Years)
+1. NPU/tensor core domain accelerators with native quantization/sparsity support for improved performance-per-watt.
+2. Heterogeneous compute nodes integrating CPU/GPU/NPU to partition workloads by computation type.
+3. Wider-interface tightly coupled HBM memory to resolve bandwidth bottlenecks.
+4. Chiplet-based 3D packaging to improve manufacturing yield and hardware modularity.
+5. Hardware-aware compilers, auto-tuners, optimized operator libraries to close peak vs real utilization gaps.
+6. Cross-hardware standardization of APIs, IRs, model formats for interoperability.
+7. Tiny edge on-device AI stacks optimized for low-power small specialized models.
+8. Unified hybrid memory hierarchies combining fast DRAM and low-cost persistent NVRAM/flash.
+
+### 3.4.2 Medium/Long-Term Enabling Tech Trends (6–10 Years)
+1. Hybrid quantum-classical AI systems for optimization, sampling, simulation workloads intractable for classical hardware.
+2. On-chip and inter-chip photonic optical interconnects to break electrical bandwidth limits.
+3. Analog-optical hybrid linear algebra accelerators for ultra-energy-efficient matrix operations.
+4. Mass mainstream adoption of compute-in-memory analog hardware, paired with noise-robust learning algorithms.
+5. Ultra-dense monolithic 3D integration enabling novel physical AI dataflows for robotics/autonomous systems.
+6. Post-CMOS novel semiconductor materials overcoming traditional voltage/power scaling limits.
+7. Globally orchestrated adaptive distributed AI fleets unifying cloud, edge, and embedded agent compute.
+
+## 3.5 Potential Obstacles, Pitfalls, and Solutions
+### Obstacles
+1. Analog/photonic hardware noise, drift, and calibration overhead
+2. Low manufacturing yield and reliability for dense 3D stacked silicon
+3. Fragmented incompatible software ecosystems across accelerator vendors
+4. Over-specialized hardware with minimal general-purpose reuse value
+5. Silent Data Corruption (SDC) on advanced process nodes under aggressive voltage scaling
+
+### Mitigation Solutions
+1. Noise-aware training, embedded runtime adaptive calibration agents for analog hardware.
+2. Modular chiplet architectures, cross-layer thermal/reliability co-design for 3D stacks.
+3. Community open benchmarks, unified intermediate representations, cross-vendor standard APIs.
+4. Hierarchical composable hardware design balancing specialization and reuse.
+5. Full-stack cross-layer error detection, runtime telemetry, fleet-wide SDC monitoring and correction.
+
+## 3.6 Ten-Year Hardware Success Definition
+1. Seamless heterogeneous hardware interoperability without full software stack rewrites for new accelerators.
+2. Data movement minimized by native hardware design; interconnect bandwidth scales transparently with model parallelism.
+3. Reconfigurable, adaptive hardware evolves alongside fast-changing AI algorithm families.
+4. Analog, digital, photonic, quantum components coexist within unified orchestrated systems.
+5. Closed-loop AI-driven hardware co-optimization delivers 1000× training/inference efficiency via intelligence per joule.
+6. Software-reconfigurable hardware eliminates multi-year silicon redesign cycles for emerging agent/physical AI workloads.
+
+## 3.7 Action Items by Stakeholder Group
+### Academia
+1. Lead interdisciplinary cross-domain research spanning materials, devices, architectures, algorithms, EDA automation.
+2. Develop open, realistic cross-layer hardware benchmarks and public testbeds.
+3. Train interdisciplinary students fluent in both AI algorithm and hardware architecture design.
+
+### Industry
+1. Prioritize end-to-end AI+HW co-design instead of siloed hardware-only optimization.
+2. Collaborate on pre-competitive shared infrastructure and cross-vendor standards.
+3. Mass deploy AI-in-the-loop generative EDA workflows across silicon development pipelines.
+
+### Government
+1. Fund long-term high-risk research into 3D integration, photonics, analog compute, quantum-classical hybrid systems.
+2. Launch national shared advanced hardware prototype testbeds accessible to academic teams.
+3. Create policy incentives for cross-industry cross-university collaborative research consortia.
+
+### Global Research Community
+1. Shift standard evaluation metrics away from FLOPs toward system-level efficiency and societal impact.
+2. Mandate open-source benchmark datasets to improve research reproducibility and interoperability.
+3. Build a community culture focused on holistic cross-stack innovation instead of single-layer incremental gains.
+
+# 4 Algorithms and Paradigms for Scalable AI+HW
+## 4.1 Key Insights
+Algorithmic innovation delivers multiplicative efficiency gains comparable or superior to hardware scaling alone (e.g., RNN to attention to SSM state-space model transitions). To hit the 1000× efficiency target, research must redefine necessary computation rather than optimize existing operations for existing silicon. Critical layered insights:
+1. Training and inference are fundamentally distinct co-design targets with conflicting hardware priorities: training prioritizes throughput/statistical efficiency; physical AI inference prioritizes hard latency/power bounds for continuous real-time operation.
+2. Embodied robotics/autonomous vehicle inference performance hinges not just arithmetic speed but memory locality, sensor fusion, real-time control loop determinism.
+3. Persistent algorithm-hardware design speed mismatch (monthly algorithm iteration vs multi-year chip development) requires self-adaptive, hardware-aware software stacks and AI-driven hardware automation.
+4. Agentic AI orchestrates dynamic runtime resource allocation: model selection, kernel tuning, hardware partitioning responding to real-time thermal, bandwidth, power constraints.
+5. Physics-informed learning, neural operators, symbolic-physical hybrid reasoning improve model efficiency, robustness, interpretability for both scientific simulation and general AI workloads.
+6. Human-AI interaction remains core to agent-era design, enabling clear intent specification, safe multi-step complex task execution across cloud/edge environments.
+
+## 4.2 Key Challenges and Opportunities
+### Core Cross-Stack Challenges
+1. Siloed algorithm/hardware/compiler research evaluated via narrow component metrics (peak FLOPs) instead of end-to-end system efficiency.
+2. Overreliance on attention-based brute-force scaling leading to exploding memory/KV cache overhead for long context LLMs.
+3. Energy, memory bandwidth, interconnect walls limiting scaling despite isolated hardware improvements.
+4. Extremely low real-world cluster hardware utilization (5–20% sustained throughput) from poor algorithm-hardware matching.
+5. Gigawatt-scale datacenter fleet optimization overlooked; most research optimizes single-node performance.
+6. Strict edge power/latency constraints creating a deployment gap between large cloud foundation models and embedded physical AI systems.
+
+### Corresponding Transformative Opportunities
+1. Cross-layer hardware-aware abstractions exposing data movement and energy cost as first-class optimization variables; runtime adaptive precision/sparsity/partitioning tuned to hardware telemetry.
+2. Novel non-attention architectures (state-space models, hierarchical memory transformers), sparse modeling, and small-big model distillation ecosystems cutting compute/memory overhead drastically.
+3. Compute-near/memory-integrated hardware paired with locality-first algorithm design to eliminate memory wall overhead.
+4. Self-improving software pipelines generating optimized hardware kernels, auto-tuning compilers, continuously lifting cluster utilization rates.
+5. Fleet-wide power/thermal/scheduling co-optimization across gigawatt-scale AI datacenter deployments.
+6. Co-designed tiny specialized edge models optimized for low-power in-memory 3D integrated hardware for robotics, wearables, autonomous devices.
+
+## 4.3 Key Questions and Answers
+Q1: What is the primary bottleneck for scalable AI+HW co-design?
+Compound bottlenecks: power/energy limits, memory capacity/bandwidth walls, interconnect latency overhead, low cluster utilization, missing unified cross-layer programming abstractions. Solutions center on fine-grained compute-memory integration, early algorithm-hardware co-exploration, fleet-level orchestration optimization.
+
+Q2: Can 10–100× smaller models match frontier foundation model capability on domain tasks?
+Yes via structured pruning, quantization, legal knowledge distillation, novel efficient architectures, heterogeneous edge hardware, and multi-agent big-small hybrid deployment systems. Government-backed open teacher model ecosystems lower IP/legal barriers for broad distillation access.
+
+Q3: Is transformer attention the universal necessary modeling primitive?
+No. Attention excels for language modeling but suffers catastrophic KV cache memory overhead at long context lengths. State-space models (Mamba), convolutions, neural operators offer superior memory efficiency for many workloads. Hardware architectures must support flexible mixed primitive execution rather than hardwiring attention-only compute.
+
+Q4: What is the ideal future AI hardware architecture template?
+Heterogeneous memory-centric stacks built around tightly coupled 3D compute-memory vertical integration, sparse/dense reconfigurable compute fabrics, low-latency local interconnects, photonic global high-bandwidth links, modular quantum accelerator co-processors. System design must balance specialization and cross-workload programmability.
+
+Q5: Top priority algorithm-hardware research directions?
+1. Human-AI intent alignment and agent orchestration frameworks
+2. End-to-end cross-layer automated co-exploration for models, compilers, hardware
+3. Quantum-classical hybrid AI compilation and error-resilient learning
+4. AI-native EDA automation for full silicon design flow
+5. Self-adaptive, self-compiling model pipelines raising sustained hardware utilization
+
+## 4.4 Important Future Trends
+1. Converged heterogeneous compute stacks unifying classical dense AI cores, reconfigurable fabrics, quantum co-processors, photonic global interconnects, dense 3D local memory.
+2. Compute-memory convergence mainstream via near/in-memory compute, vertical 3D stacking, locality-first dataflow algorithms, hybrid analog-digital execution.
+3. Small-large model symbiosis: giant cloud teacher models distill lightweight domain-specialized small language models (SLMs) optimized for edge embedded agent deployment; multi-agent systems dynamically invoke large models for complex reasoning as needed.
+4. Mechanistic model interpretability driving hardware specialization: internal neural representation insights inform custom compression, caching, and hardware kernel generation.
+5. Fully self-optimizing AI pipelines auto-generating, verifying, tuning compute kernels, blurring boundaries between model, compiler, runtime, hardware architecture.
+6. Split privacy deployment paradigms: strict on-device private edge inference vs encrypted secure high-value cloud training workloads.
+7. Decentralized multi-agent AI ecosystems replacing monolithic centralized cloud inference; distributed semi-autonomous edge agents coordinate via sparse low-bandwidth communication for robotics/digital twin workloads.
+
+## 4.5 Potential Obstacles, Pitfalls, and Solutions
+### Obstacles
+1. Chicken-and-egg cross-stack dependency gap between hardware, software, algorithm research groups.
+2. Heterogeneous hardware creates massive software portability overhead entrenched by GPU-only industry inertia.
+3. Legal, IP, data licensing barriers limiting open model distillation and small model development.
+4. Quantum computing noise, cryogenic control overhead limiting practical AI acceleration.
+
+### Mitigation Solutions
+1. Vertical cross-industry co-investment across chip, system, algorithm, cloud service providers for joint prototype development.
+2. Unified cross-hardware intermediate representations, portable graph compilers, shared performance disclosure standards beyond peak FLOP metrics.
+3. Government-sponsored open data/model trusts, standardized distillation licensing frameworks, clear training data provenance compliance rules.
+4. Co-located cryo-CMOS control hardware and classical AI clusters for quantum acceleration; noise-aware quantum machine learning algorithms.
+
+## 4.6 Ten-Year Algorithm Co-Design Success Metrics
+1. Human intent reliably translated to multi-step complex task execution via mature human-agent interaction frameworks across cloud/edge/physical AI environments.
+2. 100× minimum end-to-end energy efficiency, target 1000×, with sustained cluster utilization ≥60% at gigawatt fleet scale via compute-memory integration and closed-loop runtime optimization.
+3. Fully interoperable heterogeneous hardware stacks unified via photonic global interconnects, seamless cross-vendor workload orchestration.
+4. Mature open SLM ecosystem legally distilled from permissively licensed frontier teacher models, deployed across multi-agent edge robotics/IoT hardware.
+5. AI-for-chip design automation cuts silicon development cycles by 3× with predictable PPA (power/performance/area); auto-generated hardware kernels portable across all heterogeneous accelerators with formal correctness verification.
+
+## 4.7 Action Items by Stakeholder Group
+### Academia
+1. Prioritize compositional, abstraction-centric learning paradigms beyond brute-force transformer scaling.
+2. Advance mechanistic interpretability research directly tied to hardware compression and memory efficiency gains.
+3. Develop 3D integrated memory-centric architectures with small-world interconnect topologies for scalable sparse/dense execution.
+4. Establish balanced multi-metric benchmark suites tracking quality, latency, energy, memory consumption.
+
+### Industry
+1. Co-invest in memory-centric prototype hardware, open distillable foundation teacher models, unified telemetry-to-kernel optimization toolchains.
+2. Standardize agent-to-agent (A2A) and model context protocol interoperability for cross-platform resource orchestration.
+3. Publish anonymized fleet hardware utilization telemetry; discontinue exclusive focus on GPU-only benchmarking.
+
+### Government & Standards Bodies
+1. Launch DARPA-style small language model efficiency challenge programs; fund open foundation models with explicit distillation licensing rights.
+2. Establish shared IP/PDK access frameworks, open training data trust repositories with formal provenance tracking.
+3. Fund open testbeds for in-memory compute, 3D integration, optical interconnects; set public procurement energy efficiency requirements for government AI hardware.
+
+### Global Community
+1. Build shared memory/retrieval intensive benchmark datasets tracking energy consumption per task output.
+2. Mandate multi-dimensional reproducible evaluation reporting covering accuracy, latency, power, cost, hardware utilization.
+3. Develop agent-native benchmark frameworks that dynamically select optimal model/hardware resources under real-world operational constraints.
+
+# 5 AI+HW in Action: Applications and Societal Impact
+## 5.1 Key Insights
+AI+HW cross-stack co-design unlocks entirely new application categories impossible under current energy/cost hardware limits: embodied robotics, autonomous infrastructure, scientific material discovery, climate modeling, precision healthcare, secure critical infrastructure control. Key societal insights:
+1. Physical AI (robotics, autonomous vehicles, industrial control) requires end-to-end model-hardware co-design; pure cloud digital AI optimization does not address real-time safety/latency constraints of embodied systems.
+2. Order-of-magnitude efficiency gains enable large-scale climate simulation, renewable grid optimization, drug discovery without unsustainable datacenter carbon footprints.
+3. Equitable AI access depends on small edge-specialized models and shared open hardware infrastructure to avoid concentration of AI capability among hyperscale cloud operators.
+4. The global AI deployment gap persists: only ~5% of AI pilot projects translate to sustained profitable real-world operation due to data silos, regulatory fragmentation, excessive operational power costs.
+5. Imminent U.S. datacenter power capacity crisis within five years; China holds substantially larger total electricity generation capacity for AI infrastructure, creating long-term national competitive disparities without coordinated energy policy investment.
+6. Academia and industry deliver complementary innovation: industry optimizes incremental LLM hyperscale deployments, academia explores disruptive non-mainstream hardware/algorithm paradigms critical for long-term AI evolution; government bridges alignment gaps via shared infrastructure policy.
+
+## 5.2 Key Questions and Answers
+Q1: What is the largest barrier to real-world AI deployment at scale?
+The translation gap between research pilot and sustained production: fragmented cross-border data sovereignty regulations, sky-high frontier model energy/operational cost, lack of continuous real-world online learning pipelines, fragmented domain-specific datasets.
+
+Q2: Most urgent infrastructure bottleneck facing AI scaling?
+U.S. electrical generation and grid capacity lagging exponential datacenter power demand. Current U.S. rack power density (<30kW) creates severe scaling limits versus global competitors with larger energy supply reserves.
+
+Q3: How to close academia-industry research misalignment?
+Three coordinated mechanisms: government-facilitated university-hyperscale cloud collective compute partnerships; sustained multi-year industry sponsored long-term research programs focused on disruptive co-design paradigms; revised academic promotion incentives rewarding system-level translational engineering impact.
+
+Q4: How to prevent widening global AI hardware access inequality?
+Model layer: develop high-performance sub-20B parameter domain small models deployable on modest on-premise/edge hardware without hyperscale datacenter access. Hardware layer: open-source EDA tooling, shared multi-university chip prototyping testbeds, cross-industry open benchmark standards lowering semiconductor design entry barriers for startups and academic labs.
+
+Q5: Is the 1000× training/inference efficiency gain realistic by 2035?
+Moderate confidence for full 1000× gain within 6–10 years; high confidence for 100× efficiency improvement within five years via stacked incremental gains: ~10× algorithm optimization, ~20× silicon/hardware utilization advances, ~5× full fleet system-level co-optimization, measured via intelligence per joule unified metric.
+
+## 5.3 Important Future Trends
+1. U.S. Power Crisis Timeline: Hyperscale datacenter power demand grows tens of gigawatts without matching grid/renewable/nuclear generation expansion. Within five years insufficient power capacity will cap U.S. AI deployment scale relative to competing nations with larger electricity generation bases.
+Figure 4 Caption: Electricity Generation Comparison: China vs USA (2008–2024)
+Figure 4 Axes: X=Year (2008–2024), Y=Total Generation (TWh). Red line = China, Blue line = USA. China generation rises steeply from ~3500 TWh (2008) to >10,000 TWh (2024); U.S. generation plateaus flat at ~4000–4300 TWh over the full period. Source data: Wikipedia electricity sector country pages.
+
+2. Fundamental Cloud-to-Edge Workload Shift: Dominant frontier giant cloud models will be complemented by mass deployment of <20B parameter specialized small edge models for autonomous vehicles, robotics, wearable consumer devices, AR/VR. This shift drives proliferation of domain-specialized custom AI silicon hardware beyond mainstream GPU architectures.
+
+3. Diverse Viable AI Business Models Emerge: Autonomous mobility, general embodied agent robotics, intelligent industrial manufacturing, personalized healthcare monitoring, automated scientific discovery will deliver large-scale economic value analogous to the 1998 internet market expansion. Traditional recommendation systems will remain mature steady revenue verticals.
+
+4. National competitiveness hinges on shared cross-stack benchmarks and collaborative AI infrastructure; 1000× efficiency advances will be globally accessible rather than single-nation exclusive advantages, but power generation capacity gaps create persistent deployment scale disparities between economies.
+
+5. Non-terrestrial space-based AI computing emerges as complementary long-term research frontier: orbital solar-powered compute platforms with unique thermal/radiation operating constraints enable fault-tolerant autonomous off-grid agent workloads, while not replacing ground datacenter infrastructure. Space AI hardware drives new radiation-hardened low-power accelerator and intermittent execution learning algorithm research.
+
+## 5.4 Potential Obstacles, Pitfalls, and Solutions
+### Obstacles
+1. U.S. power generation/grid infrastructure lagging datacenter demand; multi-year permitting delays for new energy and compute facilities.
+2. Fragmented hardware/software/model ecosystem lacking cross-industry interoperability standards; disciplinary silos blocking holistic full-stack research.
+3. Misaligned academic-industry incentives: academia prioritizes theoretical novelty; industry prioritizes incremental LLM product optimization.
+4. Overinvestment in giant frontier foundation models, underfunding small edge-specialized model research with faster near-term real-world impact.
+5. Limited access to realistic production hardware simulation and validation datasets for academic hardware research teams.
+6. Critical global AI engineering talent shortage compounded by restrictive immigration policies limiting retention of international top researchers.
+7. Dennard scaling law ending; traditional single-chip clock speed improvements exhausted, forcing costly horizontal scale-out compute expansion with massive power overhead.
+
+### Mitigation Solutions
+1. Immediate government investment in small modular nuclear reactors (SMRs), accelerated renewable energy permitting, streamlined datacenter construction regulatory frameworks with public community engagement to reduce NIMBY barriers.
+2. Cross-industry benchmark consortia, unified cross-stack performance metrics, multi-stakeholder government-funded shared AI hardware simulation superhighway infrastructure.
+3. Restructure academic tenure evaluation criteria to reward translational systems engineering; multi-year sustained industry-academia joint research partnerships aligned on long-term disruptive co-design challenges.
+4. Targeted government venture capital and research grants exclusively funding efficient edge small model development; benchmark suites weighted toward real-world deployability rather than abstract leaderboard accuracy.
+5. Industry anonymized production hardware telemetry/data sharing programs; government-funded shared production prototype testbed access for university research groups.
+6. Reformed international talent immigration policies to attract global AI hardware/algorithm researchers; multi-university cross-disciplinary training rotation programs to grow domestic engineering workforce capacity.
+7. Full-stack AI+HW co-design paradigm shift prioritizing memory-centric 3D integration, compute-in-memory, sparse algorithmic efficiency to offset stalled CMOS single-chip scaling gains.
+
+## 5.5 Ten-Year Societal Success Definition
+1. Resolved national power capacity crisis via diversified nuclear/renewable energy infrastructure, streamlined permitting enabling sustainable datacenter scaling without unsustainable carbon emissions.
+2. Full 1000× AI training/inference efficiency shift driving massive workload migration from centralized cloud to distributed edge small model deployments across autonomous vehicles, robotics, wearable consumer hardware.
+3. Mature collaborative cross-sector ecosystem: academia-industry-government joint research consortia with shared simulation, benchmark, prototyping infrastructure balancing short-term industrial product goals and long-term disruptive foundational research.
+4. Sustained U.S. global AI innovation competitiveness via expanded domestic power generation and diverse global talent pipelines despite shared worldwide efficiency technology advances.
+5. Equitable open AI innovation access: open-source hardware/EDA tooling, shared chip prototyping testbeds, high-performance small open domain models enabling startups, small labs, and universities to contribute to AI frontier research without hyperscale compute budgets.
+6. Thriving AI-driven global economy with multi-billion-dollar verticals in autonomous robotics, personalized medicine, climate engineering, intelligent manufacturing, delivering broad distributed economic prosperity comparable to internet-era growth.
+7. Mass scalable real-world physical AI deployment enabled by cross-layer co-design balancing efficiency, safety, privacy, environmental sustainability across all industry sectors.
+
+## 5.6 Action Items by Stakeholder Group
+### Government
+1. Large-scale investment in diversified energy infrastructure including small modular nuclear reactors; streamline datacenter and renewable power plant permitting timelines.
+2. Long-term 5–10 horizon R&D funding for hardware, algorithm, grid-energy co-design research; repurpose legacy low-density datacenters for efficient AI workload operation.
+3. Facilitate collective university-hyperscale cloud compute partnership agreements to democratize academic large-model access.
+4. Reform immigration policy to attract and retain global top AI, semiconductor, systems engineering research talent.
+5. Establish coordinated cross-agency (NSF/DARPA/DOE/NIH) national AI+HW co-design funding programs aligned with national security, climate, healthcare priorities.
+
+### Universities
+1. Collective university cloud compute negotiation rather than isolated costly individual campus datacenter construction.
+2. Prioritize open-source EDA tool, cross-stack simulation infrastructure foundational research with clear translational industry impact pathways.
+3. Revise academic incentive frameworks to reward practical hardware-algorithm system co-design research alongside theoretical novelty.
+4. Launch multi-university interdisciplinary collaborative research consortia addressing large-scale AI infrastructure bottlenecks.
+
+### Industry
+1. Launch sustained multi-year sponsored academic research programs targeting core cross-stack efficiency bottlenecks beyond incremental LLM optimization.
+2. Contribute anonymized production hardware telemetry, test datasets, open cross-industry benchmark suites to academic research communities.
+3. Form cross-vendor standardization working groups for agent interoperability, hardware performance disclosure beyond peak FLOP metrics.
+
+### Global Research Community
+1. Establish multi-stakeholder cross-industry forums building shared simulation superhighway infrastructure for end-to-end AI+HW co-design evaluation.
+2. Promote open benchmark sharing, reproducible multi-dimensional efficiency evaluation for all published AI hardware/algorithm work.
+
+# 6 Conclusion and Call to Action
+The coming decade (2026–2035) will define whether artificial intelligence evolves from niche digital productivity tools into universal foundational technology powering physical robotics, autonomous infrastructure, scientific discovery, climate modeling, and precision healthcare. Realizing transformative AI capability cannot rely solely on scaling model parameter counts or deploying denser discrete silicon hardware. Radical full-stack AI+HW co-design across algorithms, architectures, systems, and physical hardware is mandatory to deliver order-of-magnitude efficiency improvements, robust trustworthy intelligent systems deployable seamlessly across cloud, edge, and real-world physical environments.
+
+This AI+HW 2035 vision paper unifies disjoint hardware and algorithm research communities around a shared 10-year roadmap centered on four core success pillars: 1000× training/inference energy efficiency gains, massively accelerated hardware design productivity, equitable democratized access to advanced AI infrastructure, human-centric ethical safety embedded as primary cross-layer design constraints rather than afterthought add-ons.
+
+Sustained progress requires coordinated action across academia, industry, and global government bodies with clear divided responsibilities:
+1. Academia develops foundational cross-layer theory, open benchmark infrastructure, interdisciplinary workforce training pipelines, and disruptive long-term high-risk co-design paradigms.
+2. Industry translates academic theoretical breakthroughs into production-grade scalable heterogeneous hardware and software stacks optimized for real-world physical AI deployment.
+3. Government catalyzes long-term high-risk cross-stack research investment, funds shared national chip prototyping and compute testbeds, aligns cross-agency research priorities, and builds inclusive interdisciplinary talent development pipelines to close global AI workforce gaps.
+
+Joint cross-sector collaboration enables a new computing paradigm where hardware and intelligence co-evolve as an integrated unified ecosystem, balancing raw capability with energy efficiency, reliability, fairness, environmental sustainability, and human societal needs. This represents a generational opportunity to redefine how intelligent systems are designed, built, and deployed worldwide.
+
+## Recommended Unified Global Action Plan
+1. Launch dedicated national cross-agency AI+HW co-design research initiatives led by NSF/DARPA/DOE/NIH, funding full-stack research spanning materials through end-user application layers.
+2. Create shared national AI+HW prototype infrastructure programs modeled after NAIRR, providing university researchers free access to advanced accelerators, 3D chiplet prototyping, in-memory compute testbeds, and photonic hardware platforms.
+3. Establish permanent academia-industry-government joint research institutes with multi-decade stable funding, focused on translational AI+HW co-design and interdisciplinary workforce training fellowships.
+4. Mandate all publicly funded AI hardware/model research evaluate performance via system-level metrics (intelligence per joule, real-world utilization, robustness, deployability) instead of isolated peak FLOPs or leaderboard accuracy scores.
+5. Close the growing academic-industry hardware access gap via shared national silicon fabrication and large-scale compute resource programs for non-hyperscale research groups.
+6. Coordinate cross-agency federal research priorities to align AI+HW innovation with national grand challenges: climate modeling, renewable grid optimization, advanced materials, drug discovery, critical infrastructure security, autonomous mobility.
+7. Distribute this community vision paper as a living evolving reference document guiding government funding solicitations, industrial research roadmaps, and academic interdisciplinary curriculum development.
+8. Engage global professional societies (ACM, IEEE, AAAI, USENIX, ASME) to build cross-disciplinary AI+HW community standards, open benchmark consortia, and collaborative research working groups.
+9. Educate global policymakers and legislative bodies on the strategic national economic and security importance of sustained investment in integrated AI-hardware co-design research.
+10. Form strategic long-term industrial consortia aligned with this shared 2035 vision to co-develop open cross-stack AI hardware and software infrastructure pre-competitively.
+
+# 7 Acknowledgment
+This vision paper originated from an NSF-sponsored AI+HW 2035 workshop where all co-authors presented interdisciplinary cross-stack research perspectives for the coming decade. The authors thank the National Science Foundation and program directors Sharon Hu, Sankar Basu, Andrey Kanaev, Raj Acharya for workshop funding and organizational support. Special thanks to Mr. Jinghua Wang (University of Illinois Urbana-Champaign) for figure creation, manuscript formatting, and editorial polishing. Full workshop presentation slides and breakout session discussion summaries are publicly available at https://publish.illinois.edu/ai-hw-workshop/schedule/.
+
+# References
+[1] Anthropic. 2025. Introducing claude sonnet 4.5. https://www.anthropic.com/news/claude- sonnet- 4- 5. (2025).
+[2] Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, and Nicolas Ballas. 2023. Self-supervised learning from images with a joint-embedding predictive architecture. In Proceedings of the 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 15619–15629.
+[3] Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Mojtaba, Komeili, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, Sergio Arnaud, Abha Gejji, Ada Martin, Francois Robert Hogan, Daniel Dugas, Piotr Bojanowski, Vasil Khalidov, Patrick Labatut, Francisco Massa, Marc Szafraniec, Kapil Krishnakumar, Yong Li, Xiaodong Ma, Sarath Chandar, Franziska Meier, Yann LeCun, Michael Rabbat, and Nicolas Ballas. 2025. V-JEPA 2: self-supervised video models enable understanding, prediction and planning. (2025). arXiv: 2506.09985.
+[4] Yushi Bai, Shangqing Tu, Jiajie Zhang, Hao Peng, Xiaozhi Wang, Xin Lv, Shulin Cao, Jiazheng Xu, Lei Hou, Yuxiao Dong, Jie Tang, and Juanzi Li. 2025. LongBench v2: towards deeper understanding and reasoning on realistic long-context multitasks. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL). Association for Computational Linguistics, Vienna, Austria, 3639–3664.
+[5] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. 2020. Language models are few-shot learners. In Proceedings of the 34th International Conference on Neural Information Processing Systems (NurIPS). Vol. 33. Curran Associates, Inc., 1877–1901.
+[6] Aditya Challapally, Chris Pease, Ramesh Raskar, and Pradyumna Chari. 2025. State of AI in business 2025. (2025). https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf.
+[7] Deming Chen, Alaa Youssef, Ruchi Pendse, André Schleife, Bryan K. Clark, Hendrik Hamann, Jingrui He, Teodoro Laino, Lav Varshney, Yuxiong Wang, Avirup Sil, Reyhaneh Jabbarvand, Tianyin Xu, Volodymyr Kindratenko, Carlos Costa, Sarita Adve, Charith Mendis, Minjia Zhang, Santiago Núñez-Corrales, Raghu Ganti, Mudhakar Srivatsa, Nam Sung Kim, Josep Torrellas, Jian Huang, Seetharami Seelam, Klara Nahrstedt, Tarek Abdelzaher, Tamar Eilam, Huimin Zhao, Matteo Manica, Ravishankar Iyer, Martin Hirzel, Vikram Adve, Darko Marinov, Hubert Franke, Hanghang Tong, Elizabeth Ainsworth, Han Zhao, Deepak Vasisht, Minh Do, Sahil Suneja, Fabio Oliveira, Giovanni Pacifici, Ruchir Puri, and Priya Nagpurkar. 2025. Transforming the hybrid cloud for emerging AI workloads. (2025). arXiv: 2411.13239.
+[8] Mark Chen et al. 2021. Evaluating large language models trained on code. (2021). arXiv: 2107.03374.
+[9] Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. 2022. FlashAttention: fast and memoryefficient exact attention with IO-awareness. In Proceedings of the 36th International Conference on Neural Information Processing Systems (NurIPS). Curran Associates Inc., New Orleans, LA, USA.
+[10] Kai-Uwe Demasius, Aron Kirschen, and Stuart Parkin. 2021. Energy-efficient memcapacitor devices for neuromorphic computing. Nature Electronics, 4, 10, 748–756.
+[11] Peter W. Deutsch, Harish D. Dixit, Gautham Vunnam, Carl Moran, Eleanor Ozer, and Sriram Sankar. 2026. PinDrop: breaking the silence on SDCs in a large-scale fleet. In Proceedings of the IEEE International Symposium on High-Performance Computer Architecture (HPCA).
+[12] J. Duarte, S. Han, P. Harris, S. Jindariani, E. Kreinar, B. Kreis, J. Ngadiuba, M. Pierini, R. Rivera, N. Tran, and Z. Wu. 2018. Fast inference of deep neural networks in FPGAs for particle physics. Journal of Instrumentation, 13, 07, P07027.
+[13] Nicolas Dupuis, Ravi Nair, Shyam Ramji, Sean McClintock, Nishant Chauhan, Priyanka Nagpal, Bart Blaner, Ken Valk, Leon Stok, and Ruchir Puri. 2025. Customizing a large language model for VHDL design of high-performance microprocessors. In 2025 IEEE International Conference on LLM-Aided Design (ICLAD), 149–155.
+[14] Carl Edwards, Chi Han, Gawon Lee, Thao Nguyen, Sara Szymkuć, Chetan Kumar Prasad, Bowen Jin, Jiawei Han, Ying Diao, Ge Liu, Hao Peng, Bartosz A. Grzybowski, Martin D. Burke, and Heng Ji. 2025. mCLM: a modular chemical language model that generates functional and makeable molecules. (2025). arXiv: 2505.12565.
+[15] Arya Fayyazi, Mehdi Kamal, and Massoud Pedram. 2025. Dynamic co-optimization compiler: leveraging multi-agent reinforcement learning for enhanced DNN accelerator performance. In Proceedings of the 30th Asia and South Pacific Design Automation Conference (ASPDAC). Association for Computing Machinery, Tokyo, Japan, 16–22.
+[16] Yu Feng, Ben Zhou, Weidong Lin, and Dan Roth. 2025. BIRD: a trustworthy bayesian inference framework for large language models. Proceedings of the 13th International Conference on Learning Representations (ICLR).
+[17] Yonggan Fu, Yongan Zhang, Zhongzhi Yu, Sixu Li, Zhifan Ye, Chaojian Li, Cheng Wan, and Yingyan Celine Lin. 2023. GPT4AIGChip: towards next-generation AI accelerator design automation via large language models. In 2023 IEEE/ACM International Conference on Computer Aided Design (ICCAD), 1–9.
+[18] Hasan Genc, Seah Kim, Alon Amid, Ameer Haj-Ali, Vighnesh Iyer, Pranav Prakash, Jerry Zhao, Daniel Grubb, Harrison Liew, Howard Mao, Albert Ou, Colin Schmidt, Samuel Steffl, John Wright, Ion Stoica, Jonathan RaganKelley, Krste Asanovic, Borivoje Nikolic, and Yakun Sophia Shao. 2021. Gemmini: enabling systematic deep-learning architecture evaluation via full-stack integration. In Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC), 769–774.
+[19] Elliot Glazer, Ege Erdil, Tamay Besiroglu, Diego Chicharro, Evan Chen, Alex Gunning, Caroline Falkman Olsson, Jean-Stanislas Denain, Anson Ho, Emily de Oliveira Santos, Olli Järviniemi, Matthew Barnett, Robert Sandler, Matej Vrzala, Jaime Sevilla, Qiuyu Ren, Elizabeth Pratt, Lionel Levine, Grant Barkley, Natalie Stewart, Bogdan Grechuk, Tetiana Grechuk, Shreepranav Varma Enugandla, and Mark Wildon. 2025. FrontierMath: a benchmark for evaluating advanced mathematical reasoning in AI. (2025). arXiv: 2411.04872.
+[20] Google DeepMind. 2025. A new era of intelligence with gemini 3. https://blog.google/products-and-platfor ms/products/gemini/gemini-3/. (2025).
+[21] Aaron Grattafiori et al. 2024. The llama 3 herd of models. (2024). arXiv: 2407.21783.
+[22] Albert Gu and Tri Dao. 2023. Mamba: linear-time sequence modeling with selective state spaces. (2023). arXiv: 2312.00752.
+[23] Daya Guo et al. 2025. DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning. Nature, 645, 8081, 633–638.
+[24] Cong Hao, Xiaofan Zhang, Yuhong Li, Sitao Huang, Jinjun Xiong, Kyle Rupnow, Wen-mei Hwu, and Deming Chen. 2019. FPGA/DNN co-design: an efficient design methodology for IoT intelligence on the edge. In Proceedings of the 56th Annual Design Automation Conference (DAC).
+[25] Vojtěch Havlíček, Antonio D. Córcoles, Kristan Temme, Aram W. Harrow, Abhinav Kandala, Jerry M. Chow, and Jay M. Gambetta. 2019. Supervised learning with quantum-enhanced feature spaces. Nature, 567, 7747, 209–212.
+[26] Zifan He, Yingqi Cao, Zongyue Qin, Neha Prakriya, Yizhou Sun, and Jason Cong. 2025. HMT: hierarchical memory transformer for efficient long context language processing. In Proceedings of the Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL). Association for Computational Linguistics, Albuquerque, New Mexico, 8068–8089.
+[27] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. 2021. Measuring massive multitask language understanding. Proceedings of the 9th International Conference on Learning Representations (ICLR).
+[28] IEEE. 2024. 2024 technology megatrends. Accessed: 2026-01-28. (2024). https://engage.ieee.org/FD-Megatr ends-2024.html.
+[29] Saurabh Jha, Rohan Arora, Yuji Watanabe, Takumi Yanagawa, Yinfang Chen, Jackson Clark, Bhavya Bhavya, Harshit Kumar, Hirokuni Kitahara, Noah Zheutlin, Saki Takano, Divya Pathak, Felix George, Xinbo Wu, Bekir O. Turkkan, Gerard Vanloo, Michael Nidd, Ting Dai, Oishik Chatterjee, Pranjal Gupta, Suranjana Samanta, Pooja Aggarwal, Rong Lee, Pavankumar Murali, Jae-wook Ahn, Debanjana Kar, Ameet Rahane, Yu Deng, Pratibha Moogi, Prateeti Mohapatra, Tianyin Xu, Lav R. Varshney, Ruchi Mahindru, Anca Sailer, Laura Shwartz, Daby Sow, Nicholas C. Fuller, and Ruchir Puri. 2025. ITBench: evaluating AI agents across diverse real-world IT automation tasks. (2025). arXiv: 2502.05352.
+[30] Benjamin F. Jones and Lawrence H. Summers. 2020. A calculation of the social returns to innovation. English. (2020). https://www.nber.org/system/files/working_papers/w27863/w27863.pdf.
+[31] Norman P. Jouppi et al. 2017. In-datacenter performance analysis of a tensor processing unit. In 2017 ACM/IEEE
