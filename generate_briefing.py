@@ -202,7 +202,11 @@ def add_smart_text(tf, text, max_size=16, min_size=10):
     elif weight < 250: current_size = max_size - 4
     else: current_size = min_size
     
-    p = tf.paragraphs[0] if len(tf.paragraphs) > 0 else tf.add_paragraph()
+    # 判断：如果文本框完全是空的，用默认的第一行；如果已经有字了，必须新建一行
+    if len(tf.text) == 0 and len(tf.paragraphs) == 1:
+        p = tf.paragraphs[0]
+    else:
+        p = tf.add_paragraph()
     p.space_after = Pt(current_size * 0.5)
     run = p.add_run()
     run.text = text
@@ -261,7 +265,10 @@ def generate_ppt_briefing(data, output_filename="briefing.pptx"):
         b_tf.word_wrap = True
         raw_text = data.get('layers', {}).get(key, '').replace(';', '\n').replace('；', '\n')
         for line in raw_text.split('\n'):
-            if line.strip(): add_smart_text(b_tf, f"• {line.strip()}", max_size=13, min_size=10)
+            line = line.strip()
+            if line:
+                # 保持中文和英文在同一行作为一个整体
+                add_smart_text(b_tf, f"• {line}", max_size=13, min_size=10)
 
     #第三页：真正的物理坐标时间轴
     slide3 = apply_pro_bg(prs.slides.add_slide(blank_layout))
@@ -307,17 +314,27 @@ def generate_ppt_briefing(data, output_filename="briefing.pptx"):
         yr_tf = slide3.shapes.add_textbox(x_pos - Inches(0.5), yr_y, Inches(1.0), Inches(0.3)).text_frame
         add_clean_paragraph(yr_tf, str(year), size=14, bold=True, color=color).alignment = PP_ALIGN.CENTER
 
-        # 画文本框
-        box_y = Inches(1.5) if is_top else Inches(4.5)
-        box = slide3.shapes.add_textbox(x_pos - Inches(1.2), box_y, Inches(2.4), Inches(2.0))
+        # 将无边框文本框替换为“带边框的圆角矩形卡片”，收紧宽度防重叠
+        box_y = Inches(1.6) if is_top else Inches(4.6)
+        box = slide3.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, x_pos - Inches(1.0), box_y, Inches(2.0), Inches(1.7))
+        
+        # 为卡片设置统一暗色背景，边框颜色跟随时间节点颜色
+        box.fill.solid()
+        box.fill.fore_color.rgb = RGBColor(30, 41, 59) 
+        box.line.color.rgb = color 
+        
         box.text_frame.word_wrap = True
-        add_smart_text(box.text_frame, text, max_size=13, min_size=11)
+        box.text_frame.clear() # 清空初始段落防止多出空行
+        
+        # 文本同样进行括号换行处理
+        formatted_text = text.replace('(', '\n(').replace('（', '\n（')
+        add_smart_text(box.text_frame, formatted_text, max_size=12, min_size=10)
 
-        # 画一根连接线，把圆点和文本框连起来
-        conn_y = Inches(3.5) if is_top else Inches(4.0)
-        conn_h = Inches(0.3) if is_top else Inches(0.5)
+        # 调整连接线坐标，精准连接卡片边缘和时间轴圆点，颜色同步
+        conn_y = Inches(3.3) if is_top else Inches(3.9)
+        conn_h = Inches(0.4) if is_top else Inches(0.7)
         connector = slide3.shapes.add_shape(MSO_SHAPE.RECTANGLE, x_pos - Inches(0.01), conn_y, Inches(0.02), conn_h)
-        connector.fill.solid(); connector.fill.fore_color.rgb = RGBColor(100, 116, 139)
+        connector.fill.solid(); connector.fill.fore_color.rgb = color
 
     import os
     prs.save(output_filename)
@@ -328,7 +345,7 @@ def generate_ppt_briefing(data, output_filename="briefing.pptx"):
 
 if __name__ == "__main__":
     my_paper_file = "AI_HW_2035.txt" 
-    MY_DEEPSEEK_KEY = "your_api_key_here"  # 在此处替换填入你自己的Deepseek api Key
+    MY_DEEPSEEK_KEY = "My-Deepseek-key"  # 在此处替换填入你自己的Deepseek api Key
     
     print(f"开始处理文件: {my_paper_file}")
     
